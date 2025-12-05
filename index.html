@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building Something New and Consistent</title>
+    <!-- Load Google Fonts for modern typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+    <!-- Load Lucide Icons for Service Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* --- CSS VARIABLES & BASE STYLES --- */
+      :root {
+        --color-primary: #e59a00; /* Bright Orange/Yellow Accent */
+        --color-primary-light: #ffc107;
+        --color-dark: #151c24; /* Dark Hero Background */
+        --color-text: #333;
+        --color-light-bg: #f9f9f9;
+        --color-white: #fff;
+        --color-text-dark: #eee;
+        --font-family: "Roboto", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-family);
+        color: var(--color-text);
+        background-color: var(--color-white);
+        margin: 0;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* --- UTILITIES & CONTAINERS --- */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      .section-padding {
+        padding: 60px 0;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .uppercase {
+        text-transform: uppercase;
+      }
+      .shadow-md {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .rounded {
+        border-radius: 8px;
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: var(--color-white);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        padding: 10px 0;
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--color-text);
+      }
+      .logo span {
+        color: var(--color-primary);
+      }
+
+      nav a {
+        color: var(--color-text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-left: 25px;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      nav a:hover {
+        color: var(--color-primary);
+      }
+
+      .signup-btn {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        padding: 8px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s;
+      }
+      .signup-btn:hover {
+        background-color: var(--color-dark);
+      }
+
+      /* Mobile Menu Toggle */
+      .menu-toggle {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .signup-btn {
+          display: none;
+        }
+      }
+
+      /* --- BUTTONS --- */
+      .btn {
+        padding: 12px 30px;
+        border-radius: 4px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+      }
+      .btn-primary {
+        background-color: var(--color-primary);
+        color: var(--color-dark);
+        box-shadow: 0 8px 15px rgba(229, 154, 0, 0.4);
+      }
+      .btn-primary:hover {
+        background-color: var(--color-primary-light);
+      }
+      .btn-secondary {
+        background-color: transparent;
+        color: var(--color-text-dark);
+        border: 1px solid var(--color-text-dark);
+        margin-left: 15px;
+      }
+      .btn-secondary:hover {
+        background-color: var(--color-primary);
+        color: var(--color-dark);
+      }
+
+      /* --- 2. HERO SECTION --- */
+      #hero {
+        background-color: var(--color-dark);
+        color: var(--color-text-dark);
+        padding: 80px 0;
+        display: flex;
+        align-items: center;
+        min-height: 550px;
+        /* Placeholder background image for dark section */
+        background-image: url("assets/images/hero-bg.png");
+        background-size: cover;
+        background-blend-mode: saturation;
+      }
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-top: 0;
+        margin-bottom: 20px;
+      }
+      .hero-text h1 span {
+        color: var(--color-primary);
+        display: block;
+      }
+      .hero-text p {
+        font-size: 1.1rem;
+        color: #ccc;
+        margin-bottom: 30px;
+        max-width: 500px;
+      }
+      .hero-image {
+        text-align: right;
+      }
+      .hero-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        max-height: 450px;
+        object-fit: cover;
+      }
+
+      /* --- 3. WELCOME SECTION --- */
+      #welcome {
+        background-color: var(--color-white);
+      }
+      .welcome-content {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .welcome-text h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-dark);
+        margin-top: 0;
+      }
+      .welcome-text h2 span {
+        color: var(--color-primary);
+      }
+      .welcome-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+      }
+      .welcome-list li {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        color: var(--color-text);
+      }
+      .welcome-list li i {
+        color: var(--color-primary);
+        margin-right: 10px;
+        margin-top: 4px;
+        min-width: 18px;
+      }
+      .welcome-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* --- PROJECTS SECTION --- */
+      #projects {
+        background-color: var(--color-light-bg);
+      }
+      .projects-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .projects-header h2 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+      .project-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .project-card {
+        background-color: var(--color-white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+      .project-card-image {
+        height: 200px;
+        background-color: #ddd;
+        overflow: hidden;
+      }
+      .project-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .project-card-content {
+        padding: 20px;
+      }
+      .project-card-content h3 {
+        font-size: 1.1rem;
+        margin-top: 0;
+      }
+      .project-card-content p {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 0;
+      }
+      .project-card-link {
+        display: block;
+        color: var(--color-primary);
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 10px;
+        transition: color 0.3s;
+      }
+      .project-card-link:hover {
+        color: var(--color-dark);
+      }
+
+      /* --- 4. SERVICES SECTION --- */
+      #services {
+        background-color: var(--color-white);
+      }
+      .services-header {
+        margin-bottom: 40px;
+      }
+      .services-header h2 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+      .service-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .service-card {
+        background-color: var(--color-white);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: transform 0.3s;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+      .service-card .icon-box {
+        color: var(--color-primary);
+        margin-bottom: 15px;
+        width: 40px;
+        height: 40px;
+      }
+      .service-card h3 {
+        font-size: 1.25rem;
+        margin-top: 0;
+      }
+      .service-card p {
+        font-size: 0.9rem;
+        color: #666;
+      }
+      .service-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+      }
+      .service-actions a {
+        color: var(--color-primary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      /* --- 5. TESTIMONIALS SECTION --- */
+      #testimonials {
+        background-color: var(--color-light-bg);
+      }
+      .testimonials-header {
+        margin-bottom: 40px;
+      }
+      .testimonials-header h2 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+      .testimonial-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .testimonial-card {
+        background-color: var(--color-white);
+        padding: 30px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        transition: box-shadow 0.3s;
+      }
+      .testimonial-card:hover {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .quote {
+        font-style: italic;
+        color: #666;
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .quote::before {
+        content: "\201C"; /* Left double quotation mark */
+        font-size: 3rem;
+        color: var(--color-primary-light);
+        position: absolute;
+        top: -20px;
+        left: -10px;
+        line-height: 1;
+      }
+      .client-info {
+        display: flex;
+        align-items: center;
+      }
+      .client-photo {
+        width: 50px;
+        height: 50px;
+        background-color: #ccc;
+        border-radius: 50%;
+        margin-right: 15px;
+        overflow: hidden;
+      }
+      .client-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .client-name {
+        font-weight: 600;
+        margin: 0;
+      }
+      .client-rating {
+        color: var(--color-primary);
+        font-size: 1.2rem;
+      }
+
+      /* CSS Stars for rating */
+      .stars {
+        font-size: 1.2rem;
+        color: var(--color-primary);
+      }
+      .stars span {
+        margin-right: 2px;
+      }
+
+      /* --- 6. TEAM SECTION (New) --- */
+      #team {
+        background-color: var(--color-white);
+      }
+      .team-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .team-header h2 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+      .team-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+      .team-card {
+        background-color: var(--color-light-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+      .team-card-image {
+        height: 250px;
+        background-color: #ddd;
+        overflow: hidden;
+        margin-bottom: 15px;
+      }
+      .team-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .team-card h3 {
+        font-size: 1.2rem;
+        margin: 0 0 5px 0;
+        color: var(--color-dark);
+      }
+      .team-card p {
+        font-size: 0.9rem;
+        color: var(--color-primary);
+        font-weight: 500;
+        margin: 0 0 15px 0;
+      }
+      .team-social a {
+        color: var(--color-dark);
+        margin: 0 5px;
+        transition: color 0.3s;
+      }
+      .team-social a:hover {
+        color: var(--color-primary);
+      }
+
+      /* --- 7. NEWS/STORIES SECTION --- */
+      #news {
+        background-color: var(--color-light-bg);
+      }
+      .news-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      .news-header h2 {
+        font-size: 2rem;
+        margin: 0;
+      }
+      .news-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .news-card {
+        background-color: var(--color-white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+      .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+      .news-card-image {
+        height: 250px;
+        background-color: #ddd;
+        overflow: hidden;
+      }
+      .news-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hidden-news {
+        display: none;
+      }
+      .news-card-content {
+        padding: 20px;
+      }
+      .news-card-content h3 {
+        font-size: 1.1rem;
+        margin-top: 0;
+      }
+      .news-card-content p {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 0;
+      }
+
+      /* --- 8. FOOTER --- */
+      footer {
+        background-color: var(--color-dark);
+        color: var(--color-text-dark);
+        padding: 40px 0 20px 0;
+        font-size: 0.9rem;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .footer-logo {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--color-text-dark);
+        margin-bottom: 15px;
+        width: 100%;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        margin-top: 10px;
+      }
+      .footer-links a {
+        color: var(--color-text-dark);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--color-primary);
+      }
+      .copyright {
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 1px solid #333;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* --- 9. CONTACT SECTION --- */
+      #contact {
+        background-color: var(--color-white);
+      }
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+      .contact-info h2 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+      .contact-details {
+        margin-top: 30px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .contact-item i {
+        color: var(--color-primary);
+        margin-right: 15px;
+      }
+      .contact-form {
+        background-color: var(--color-light-bg);
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: var(--font-family);
+        font-size: 1rem;
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--color-primary);
+      }
+
+      /* --- 10. MODAL --- */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-container {
+        background-color: var(--color-white);
+        width: 90%;
+        max-width: 600px;
+        border-radius: 8px;
+        padding: 30px;
+        position: relative;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-overlay.active .modal-container {
+        transform: translateY(0);
+      }
+      .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        transition: color 0.3s;
+      }
+      .modal-close:hover {
+        color: var(--color-primary);
+      }
+      .modal-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        display: none; /* Hidden by default */
+      }
+      .modal-title {
+        font-size: 1.8rem;
+        margin-top: 0;
+        color: var(--color-dark);
+      }
+      .modal-body {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* --- 11. NEW SECTIONS --- */
+      
+      /* Stats Section */
+      #stats {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        padding: 60px 0;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        text-align: center;
+      }
+      .stat-item h3 {
+        font-size: 3rem;
+        color: var(--color-primary);
+        margin: 0;
+        font-weight: 900;
+      }
+      .stat-item p {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        color: #ccc;
+      }
+
+      /* Process Section */
+      #process {
+        background-color: var(--color-light-bg);
+      }
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+      }
+      .process-step {
+        text-align: center;
+        position: relative;
+      }
+      .process-step::after {
+        content: '';
+        position: absolute;
+        top: 30px;
+        right: -50%;
+        width: 100%;
+        height: 2px;
+        background-color: #ddd;
+        z-index: 0;
+      }
+      .process-step:last-child::after {
+        display: none;
+      }
+      .step-icon {
+        width: 60px;
+        height: 60px;
+        background-color: var(--color-white);
+        border: 2px solid var(--color-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+        z-index: 1;
+        color: var(--color-primary);
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+      .process-step h3 {
+        margin-bottom: 10px;
+      }
+
+      /* Partners Section */
+      #partners {
+        background-color: var(--color-white);
+      }
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        align-items: center;
+        justify-items: center;
+      }
+      .partner-logo {
+        max-width: 150px;
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: all 0.3s;
+      }
+      .partner-logo:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      /* FAQ Section */
+      #faq {
+        background-color: var(--color-light-bg);
+      }
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background-color: var(--color-white);
+        margin-bottom: 15px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      }
+      .faq-question {
+        padding: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--color-dark);
+      }
+      .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        color: #666;
+      }
+      .faq-item.active .faq-answer {
+        padding-bottom: 20px;
+        max-height: 200px;
+      }
+      .faq-toggle {
+        transition: transform 0.3s;
+      }
+      .faq-item.active .faq-toggle {
+        transform: rotate(180deg);
+      }
+
+      /* --- RESPONSIVENESS --- */
+      @media (max-width: 1024px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+        }
+        .hero-image {
+          display: none;
+        }
+        .service-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .project-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .team-cards {
+          grid-template-columns: repeat(2, 1fr);
+        } /* Team Responsiveness */
+        .news-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .news-card:first-child {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .signup-btn {
+          display: none;
+        }
+
+        .welcome-content {
+          grid-template-columns: 1fr;
+        }
+        .service-cards {
+          grid-template-columns: 1fr;
+        }
+        .project-cards {
+          grid-template-columns: 1fr;
+        }
+        .team-cards {
+          grid-template-columns: 1fr;
+        } /* Team Responsiveness */
+        .testimonial-cards {
+          grid-template-columns: 1fr;
+        }
+        .news-cards {
+          grid-template-columns: 1fr;
+        }
+        .news-card:first-child {
+          grid-column: span 1;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+        .welcome-text h2 {
+          font-size: 1.75rem;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          align-items: center;
+        }
+        .footer-links {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+          margin-bottom: 20px;
+        }
+        .footer-logo {
+          text-align: center;
+        }
+        
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid, .process-steps, .partners-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-step::after {
+          display: none;
+        }
+      }
+
+      /* --- CUSTOM NOTIFICATION TOAST --- */
+      #notification-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .notification {
+        background-color: var(--color-white);
+        color: var(--color-text);
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border-left: 5px solid var(--color-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 300px;
+        animation: slideIn 0.3s ease-out forwards;
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      .notification.success {
+        border-left-color: #28a745;
+      }
+      .notification.error {
+        border-left-color: #dc3545;
+      }
+      @keyframes slideIn {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- 1. Header/Navigation -->
+    <header>
+      <div class="container header-content">
+        <a href="#" class="logo">
+          <img src="assets/images/logo.png" alt="BUILDING Logo" style="height: 100px;" />
+        </a>
+        <nav class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#welcome">About Us</a>
+          <a href="#process">Process</a>
+          <a href="#projects">Project</a>
+          <a href="#services">Service</a>
+          <a href="#team">Our Team</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="#contact" class="btn signup-btn">Get a Quote</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section id="hero">
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h1>
+              We Build Something
+              <span style="display: block">New And Consistent.</span>
+            </h1>
+            <p>
+              Your Ideas & Dreams Are Transformed By Us Into Long-Lasting,
+              Engineered Buildings.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Get Start</a>
+              <a href="#services" class="btn btn-secondary">Our Service</a>
+            </div>
+          </div>
+          <!-- Image of worker (hidden on small screens) -->
+          <div class="hero-image">
+            <img
+              src="assets/images/hero-worker.png"
+              alt="Construction Worker in Hard Hat"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5. Stats Section -->
+      <section id="stats">
+        <div class="container stats-grid">
+          <div class="stat-item">
+            <h3>25+</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat-item">
+            <h3>850+</h3>
+            <p>Projects Done</p>
+          </div>
+          <div class="stat-item">
+            <h3>120+</h3>
+            <p>Awards Won</p>
+          </div>
+          <div class="stat-item">
+            <h3>500+</h3>
+            <p>Happy Clients</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Welcome/About Section -->
+      <section id="welcome" class="section-padding">
+        <div class="container welcome-content">
+          <!-- Text and List -->
+          <div class="welcome-text">
+            <h2>
+              Welcome To Construction
+              <span style="display: block">Real Solution.</span>
+            </h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+            <ul class="welcome-list">
+              <li>
+                <i data-lucide="check-circle" class="w-5 h-5"></i> Lorem ipsum
+                dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
+              </li>
+              <li>
+                <i data-lucide="check-circle" class="w-5 h-5"></i> Eiusmod
+                <p>Overseeing projects to ensure they are completed on time and within budget.</p> et dolore magna aliqua.
+              </li>
+              <li>
+                <i data-lucide="check-circle" class="w-5 h-5"></i> Sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </li>
+            </ul>
+            <a href="#" class="btn btn-primary">Read More</a>
+          </div>
+          <!-- Image -->
+          <div class="welcome-image">
+            <img
+              src="assets/images/welcome-about.png"
+              alt="Building Construction Site"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Projects Section -->
+      <section
+        id="projects"
+        class="section-padding"
+        style="background-color: var(--color-light-bg)"
+      >
+        <div class="container">
+          <div class="projects-header">
+            <h2>Recent Successful Projects</h2>
+            <p>
+              Showcasing our best work across residential, commercial, and
+              industrial sectors.
+            </p>
+          </div>
+
+          <div class="project-cards">
+            <!-- Project Card 1 -->
+            <div class="project-card">
+              <div class="project-card-image">
+                <img
+                  src="assets/images/project-residential.png"
+                  alt="Residential Tower project"
+                />
+              </div>
+              <div class="project-card-content">
+                <h3>Luxury Residential Tower</h3>
+                <p>
+                  Completion of a 30-story tower, delivered on time and 5% under
+                  budget.
+                </p>
+                <a href="#" class="project-card-link">View Details &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card">
+              <div class="project-card-image">
+                <img
+                  src="assets/images/project-commercial.png"
+                  alt="Commercial Office Building project"
+                />
+              </div>
+              <div class="project-card-content">
+                <h3>Modern Commercial Hub</h3>
+                <p>
+                Our team recently completed a major safety training program to ensure the highest standards on site.
+              </p>
+                <a href="#" class="project-card-link">View Details &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card">
+              <div class="project-card-image">
+                <img
+                  src="assets/images/project-industrial.png"
+                  alt="Industrial Facility project"
+                />
+              </div>
+              <div class="project-card-content">
+                <h3>Large Scale Industrial Facility</h3>
+                <p>
+                  "Their attention to detail and commitment to quality is unmatched. A fantastic experience from start to finish."
+                </p>
+                <a href="#" class="project-card-link">View Details &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.5. Partners Section -->
+      <section id="partners" class="section-padding">
+        <div class="container">
+          <div class="text-center" style="margin-bottom: 40px;">
+            <h2>Trusted Partners</h2>
+          </div>
+          <div class="partners-grid">
+            <img src="assets/images/partner-1.png" alt="Partner 1" class="partner-logo">
+            <img src="assets/images/partner-2.png" alt="Partner 2" class="partner-logo">
+            <img src="assets/images/partner-3.png" alt="Partner 3" class="partner-logo">
+            <img src="assets/images/partner-4.png" alt="Partner 4" class="partner-logo">
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Services Section -->
+      <section
+        id="services"
+        class="section-padding"
+        style="background-color: var(--color-white)"
+      >
+        <div class="container">
+          <div class="services-header text-center">
+            <h2>We Provide Services</h2>
+            <p>
+              Comprehensive construction solutions tailored to meet your residential, commercial, and industrial needs.
+            </p>
+          </div>
+
+          <div class="service-cards">
+            <!-- Card 1: Residential -->
+            <div class="service-card">
+              <i data-lucide="home" class="icon-box"></i>
+              <h3>Residential</h3>
+              <p>
+                Building your dream home with precision, quality materials, and a focus on comfort and style.
+              </p>
+              <div class="service-actions">
+                <a href="#contact">Get Start</a>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <!-- Card 2: Interior Designs -->
+            <div class="service-card">
+              <i data-lucide="layout-dashboard" class="icon-box"></i>
+              <h3>Interior Designs</h3>
+              <p>
+                Creating functional and aesthetically pleasing interior spaces that reflect your personal taste.
+              </p>
+              <div class="service-actions">
+                <a href="#contact">Get Start</a>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <!-- Card 3: Structural Repair -->
+            <div class="service-card">
+              <i data-lucide="wrench" class="icon-box"></i>
+              <h3>Structural Repair</h3>
+              <p>
+                Expert structural analysis and repair services to ensure the safety and longevity of your building.
+              </p>
+              <div class="service-actions">
+                <a href="#">Get Start</a>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.5. Our Process Section -->
+      <section id="process" class="section-padding">
+        <div class="container">
+          <div class="text-center">
+            <h2>Our Working Process</h2>
+            <p>How we turn your vision into reality in 4 simple steps.</p>
+          </div>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-icon">01</div>
+              <h3>Consultation</h3>
+              <p>We meet to discuss your vision, requirements, and budget.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-icon">02</div>
+              <h3>Design</h3>
+              <p>Our architects create detailed plans and 3D models.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-icon">03</div>
+              <h3>Construction</h3>
+              <p>We build with precision, safety, and quality materials.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-icon">04</div>
+              <h3>Handover</h3>
+              <p>Final inspection and key handover to your new space.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Testimonials Section -->
+      <section
+        id="testimonials"
+        class="section-padding"
+        style="background-color: var(--color-light-bg)"
+      >
+        <div class="container">
+          <div class="testimonials-header text-center">
+            <h2>Hear From Our Satisfied Clients Have to Say</h2>
+          </div>
+
+          <div class="testimonial-cards">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card">
+              <p class="quote">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+              <div class="client-info">
+                <div class="client-photo">
+                  <img
+                    src="assets/images/client-1.png"
+                    alt="Client Photo"
+                  />
+                </div>
+                <div>
+                  <p class="client-name">Larem Jemes</p>
+                  <div class="stars">
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      style="color: #ccc"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+              <p class="quote">
+                "The team was professional, efficient, and delivered our dream home on time. Highly recommended!"
+              </p>
+              <div class="client-info">
+                <div class="client-photo">
+                  <img
+                    src="assets/images/client-2.png"
+                    alt="Client Photo"
+                  />
+                </div>
+                <div>
+                  <p class="client-name">Jehan Mickel</p>
+                  <div class="stars">
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                    <i
+                      data-lucide="star"
+                      class="w-4 h-4"
+                      fill="var(--color-primary)"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. OUR TEAM SECTION -->
+      <section
+        id="team"
+        class="section-padding"
+        style="background-color: var(--color-white)"
+      >
+        <div class="container">
+          <div class="team-header">
+            <h2>Meet Our Expert Team</h2>
+            <p>
+              Dedicated professionals bringing expertise and passion to every
+              project, ensuring consistent, high-quality results.
+            </p>
+          </div>
+          <div class="team-cards">
+            <!-- Team Member 1 -->
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="assets/images/team-1.png"
+                  alt="Team Member John Doe"
+                />
+              </div>
+              <h3>John Doe</h3>
+              <p>Chief Engineer</p>
+              <div class="team-social">
+                <a href="#"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+            <!-- Team Member 2 -->
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="assets/images/team-2.png"
+                  alt="Team Member Jane Smith"
+                />
+              </div>
+              <h3>Jane Smith</h3>
+              <p>Architectural Lead</p>
+              <div class="team-social">
+                <a href="#"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+            <!-- Team Member 3 -->
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="assets/images/team-3.png"
+                  alt="Team Member David Lee"
+                />
+              </div>
+              <h3>David Lee</h3>
+              <p>Project Manager</p>
+              <div class="team-social">
+                <a href="#"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+            <!-- Team Member 4 -->
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="assets/images/team-4.png"
+                  alt="Team Member Sarah Kim"
+                />
+              </div>
+              <h3>Sarah Kim</h3>
+              <p>Site Supervisor</p>
+              <div class="team-social">
+                <a href="#"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. News/Stories Section -->
+      <section
+        id="news"
+        class="section-padding"
+        style="background-color: var(--color-light-bg)"
+      >
+        <div class="container">
+          <div class="news-header">
+            <h2>Latest News and Stories</h2>
+            <a href="#news" class="btn signup-btn">See All</a>
+          </div>
+
+          <div class="news-cards">
+            <!-- Featured Card (Larger) -->
+            <div class="news-card">
+              <div class="news-card-image">
+                <img
+                  src="assets/images/news-featured.png"
+                  alt="Large project image"
+                />
+              </div>
+              <div class="news-card-content">
+                <h3>Award Winning Excellence</h3>
+                <p>
+                  We are proud to announce that we have been awarded the 'Best Construction Company' of the year.
+                </p>
+                <a
+                  href="#"
+                  style="
+                    color: var(--color-primary);
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    display: block;
+                    margin-top: 10px;
+                  "
+                  >Read More</a
+                >
+              </div>
+            </div>
+            <!-- Small Card 1 -->
+            <div class="news-card">
+              <div class="news-card-image">
+                <img
+                  src="assets/images/news-safety.png"
+                  alt="News story 1 image"
+                />
+              </div>
+              <div class="news-card-content">
+                <h3>Safety First Initiative</h3>
+                <p>
+                  Our team recently completed a major safety training program to ensure the highest standards on site.
+                </p>
+                <a
+                  href="#"
+                  style="
+                    color: var(--color-primary);
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    display: block;
+                    margin-top: 10px;
+                  "
+                  >Read More</a
+                >
+              </div>
+            </div>
+            <!-- Small Card 2 -->
+            <div class="news-card">
+              <div class="news-card-image">
+                <img
+                  src="assets/images/news-tech.png"
+                  alt="News story 2 image"
+                />
+              </div>
+              <div class="news-card-content">
+                <h3>Sustainable Future</h3>
+                <p>
+                  Exploring the latest trends in sustainable construction and how we are implementing them.
+                </p>
+                <a
+                  href="#"
+                  style="
+                    color: var(--color-primary);
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    display: block;
+                    margin-top: 10px;
+                  "
+                  >Read More</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 8.5. FAQ Section -->
+      <section id="faq" class="section-padding">
+        <div class="container">
+          <div class="text-center" style="margin-bottom: 40px;">
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                What sectors do you work in?
+                <i data-lucide="chevron-down" class="faq-toggle"></i>
+              </div>
+              <div class="faq-answer">
+                We specialize in residential, commercial, and industrial construction projects. From custom homes to large-scale factories, we have the expertise to handle it all.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                Do you provide design services?
+                <i data-lucide="chevron-down" class="faq-toggle"></i>
+              </div>
+              <div class="faq-answer">
+                Yes, we offer design-build services where our in-house architects and engineers work with you from the initial concept to the final blueprints.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                How do you ensure project safety?
+                <i data-lucide="chevron-down" class="faq-toggle"></i>
+              </div>
+              <div class="faq-answer">
+                Safety is our top priority. We strictly adhere to all OSHA regulations, conduct regular safety training, and have a dedicated safety supervisor on every site.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                Can I get a free quote?
+                <i data-lucide="chevron-down" class="faq-toggle"></i>
+              </div>
+              <div class="faq-answer">
+                Absolutely! Contact us via the form below or give us a call, and we will schedule a consultation to provide a detailed and transparent quote.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Contact Section -->
+      <section id="contact" class="section-padding">
+        <div class="container contact-content">
+          <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p>
+              Ready to start your next project? Contact us today for a free consultation and quote.
+            </p>
+            <div class="contact-details">
+              <div class="contact-item">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                <span>123 Construction Ave, Building City, BC 12345</span>
+              </div>
+              <div class="contact-item">
+                <i data-lucide="phone" class="w-6 h-6"></i>
+                <span>+256783606588</span>
+              </div>
+              <div class="contact-item">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+                <span>info@building.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Your Name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Your Email" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Your Message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div style="width: 100%">
+          <a href="#" class="footer-logo">
+            <img src="assets/images/logo.png" alt="BUILDING Logo" style="height: 100px;" />
+          </a>
+          <div class="footer-links">
+            <a href="#welcome">About Us</a>
+            <a href="#process">Process</a>
+            <a href="#projects">Project</a>
+            <a href="#services">Service</a>
+            <a href="#team">Our Team</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="copyright">
+          &copy; 2025 Arthur Kyambadde. All Copyrights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-container">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <img src="" alt="Modal Image" class="modal-image" id="modalImage" />
+        <h2 class="modal-title" id="modalTitle">Modal Title</h2>
+        <div class="modal-body" id="modalBody">
+          <!-- Content will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize Lucide icons after DOM content is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof lucide !== "undefined" && lucide.createIcons) {
+          lucide.createIcons();
+        }
+
+        // --- MODAL LOGIC ---
+        const modalOverlay = document.getElementById("modalOverlay");
+        const modalClose = document.getElementById("modalClose");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        const modalImage = document.getElementById("modalImage");
+
+        function openModal(title, content, imageSrc = null) {
+          modalTitle.textContent = title;
+          modalBody.innerHTML = content;
+          if (imageSrc) {
+            modalImage.src = imageSrc;
+            modalImage.style.display = "block";
+          } else {
+            modalImage.style.display = "none";
+          }
+          modalOverlay.classList.add("active");
+          document.body.style.overflow = "hidden"; // Prevent background scrolling
+        }
+
+        function closeModal() {
+          modalOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        modalClose.addEventListener("click", closeModal);
+        modalOverlay.addEventListener("click", (e) => {
+          if (e.target === modalOverlay) closeModal();
+        });
+
+        // --- WIRE UP BUTTONS ---
+        
+        // Project "View Details" buttons
+        const projectButtons = document.querySelectorAll(".project-card-link");
+        projectButtons.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const card = btn.closest(".project-card");
+            const title = card.querySelector("h3").textContent;
+            const desc = card.querySelector("p").textContent;
+            const imgSrc = card.querySelector("img").src;
+            const fullContent = `<p>${desc}</p><p>This is a detailed view of the ${title} project. We utilized state-of-the-art materials and sustainable practices to deliver this project on time and within budget.</p>`;
+            openModal(title, fullContent, imgSrc);
+          });
+        });
+
+        // News "Read More" buttons
+        const newsButtons = document.querySelectorAll(".news-card a");
+        newsButtons.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const card = btn.closest(".news-card");
+            const title = card.querySelector("h3").textContent;
+            const desc = card.querySelector("p").textContent;
+            const imgSrc = card.querySelector("img").src;
+             const fullContent = `<p>${desc}</p><p>Read the full story about ${title}. Our team is constantly pushing the boundaries of construction technology and safety standards.</p>`;
+            openModal(title, fullContent, imgSrc);
+          });
+        });
+        
+        // Welcome "Read More" button
+        const welcomeBtn = document.querySelector(".welcome-text .btn-primary");
+        if(welcomeBtn) {
+            welcomeBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                openModal("About Us", "<p>We are a leading construction company with over 20 years of experience. We specialize in residential, commercial, and industrial projects.</p><p>Our team of experts is dedicated to delivering high-quality results that exceed our clients' expectations.</p>", "assets/images/welcome-about.png");
+            });
+        }
+
+        // --- SMOOTH SCROLL ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open (optional, but good practice)
+                }
+            });
+        });
+
+        // --- FAQ ACCORDION ---
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // --- CUSTOM NOTIFICATION LOGIC ---
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            // Icon based on type
+            const icon = type === 'success' ? '<i data-lucide="check-circle" class="w-5 h-5" style="color:#28a745"></i>' : '<i data-lucide="alert-circle" class="w-5 h-5" style="color:#dc3545"></i>';
+            
+            notification.innerHTML = `
+                ${icon}
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Re-initialize icons for the new element
+            if (typeof lucide !== "undefined" && lucide.createIcons) {
+                lucide.createIcons();
+            }
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease-in forwards';
+                notification.addEventListener('animationend', () => {
+                    notification.remove();
+                });
+            }, 3000);
+        }
+
+        // --- CONTACT FORM ---
+        const contactForm = document.getElementById("contactForm");
+        if (contactForm) {
+            contactForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                showNotification("Thank you! We will get back to you shortly.", "success");
+                contactForm.reset();
+            });
+        }
+
+        // --- SEE ALL NEWS ---
+        const seeAllBtn = document.querySelector('.news-header .btn');
+        if (seeAllBtn) {
+            seeAllBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const hiddenNews = document.querySelectorAll('.hidden-news');
+                hiddenNews.forEach(card => {
+                    card.style.display = 'block';
+                });
+                seeAllBtn.style.display = 'none'; // Hide button after expanding
+            });
+        }
+      });
+    </script>
+  </body>
+</html>
